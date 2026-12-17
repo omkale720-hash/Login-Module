@@ -24,4 +24,19 @@ public class UserService {
 
         return userRepository.save(user);
     }
+
+    public boolean verifyPassword(String email, String password) {
+
+        User user = userRepository.findByEmail(email).orElse(null);
+
+        if (user == null) {
+            return false;
+        }
+
+        return passwordEncoder.matches(password, user.getPassword());
+    }
+
+    public User getUserByEmail(String email) {
+        return userRepository.findByEmail(email).orElse(null);
+    }
 }
